@@ -1,6 +1,7 @@
 import { desc, eq, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { blogs } from "../../db/schema";
+import { getCurrentUser } from "./session";
 
 export const getBlogs = () =>
   db.select().from(blogs).orderBy(desc(blogs.likes));
@@ -13,7 +14,9 @@ export const getBlogById = async (id: string) => {
 };
 
 export const addBlog = async (title: string, author: string, url: string) => {
-  const result = await db.insert(blogs).values({ title, author, url }).returning();
+  const user = await getCurrentUser();
+  if (!user) throw new Error("Sign in to add a blog");
+  const result = await db.insert(blogs).values({ title, author, url, userId: user.id }).returning();
   return result[0];
 };
 

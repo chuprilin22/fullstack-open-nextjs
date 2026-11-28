@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import AuthSessionProvider from './components/SessionProvider'
+import NavBar from './components/NavBar'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -11,10 +12,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body>
-        <header>
-          <nav><Link href="/">Home</Link><Link href="/blogs">Blogs</Link><Link href="/users">Users</Link></nav>
-        </header>
-        {children}
+        <AuthSessionProvider>
+          <header><NavBar /></header>
+          {children}
+        </AuthSessionProvider>
       </body>
     </html>
   )
