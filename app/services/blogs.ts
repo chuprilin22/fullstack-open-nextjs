@@ -1,30 +1,29 @@
-export type Blog = {
-  id: string
-  title: string
-  author: string
-  url: string
-  likes: number
-}
+import { desc, eq, sql } from "drizzle-orm";
+import { db } from "../../db";
+import { blogs } from "../../db/schema";
 
-const blogs: Blog[] = [
-  { id: '1', title: 'React patterns', author: 'Alice', url: 'https://example.com/react', likes: 3 },
-  { id: '2', title: 'Learning Next.js', author: 'Bob', url: 'https://example.com/next', likes: 7 },
-  { id: '3', title: 'A note on TypeScript', author: 'Cara', url: 'https://example.com/typescript', likes: 1 },
-]
+export const getBlogs = () =>
+  db.select().from(blogs).orderBy(desc(blogs.likes));
 
-export const getBlogs = () => blogs
+export const getBlogById = async (id: string) => {
+  const blogId = Number(id);
+  if (!Number.isInteger(blogId)) return undefined;
+  const result = await db.select().from(blogs).where(eq(blogs.id, blogId));
+  return result[0];
+};
 
-export const getBlogById = (id: string) => blogs.find((blog) => blog.id === id)
+export const addBlog = async (title: string, author: string, url: string) => {
+  const result = await db.insert(blogs).values({ title, author, url }).returning();
+  return result[0];
+};
 
-export const addBlog = (title: string, author: string, url: string) => {
-  const id = String(Math.max(0, ...blogs.map((blog) => Number(blog.id))) + 1)
-  const blog = { id, title, author, url, likes: 0 }
-  blogs.push(blog)
-  return blog
-}
-
-export const likeBlog = (id: string) => {
-  const blog = getBlogById(id)
-  if (blog) blog.likes += 1
-  return blog
-}
+export const likeBlog = async (id: string) => {
+  const blogId = Number(id);
+  if (!Number.isInteger(blogId)) return undefined;
+  const result = await db
+    .update(blogs)
+    .set({ likes: sql`${blogs.likes} + 1` })
+    .where(eq(blogs.id, blogId))
+    .returning();
+  return result[0];
+};

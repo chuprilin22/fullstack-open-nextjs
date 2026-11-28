@@ -5,7 +5,7 @@ type Props = { searchParams: Promise<{ filter?: string }> }
 
 export default async function BlogsPage({ searchParams }: Props) {
   const filter = ((await searchParams).filter || '').trim()
-  const blogs = getBlogs()
+  const blogs = (await getBlogs())
     .filter((blog) => blog.title.toLowerCase().includes(filter.toLowerCase()))
     .toSorted((a, b) => b.likes - a.likes)
 

@@ -12,7 +12,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body>
         <header>
-          <nav><Link href="/">Home</Link><Link href="/blogs">Blogs</Link></nav>
+          <nav><Link href="/">Home</Link><Link href="/blogs">Blogs</Link><Link href="/users">Users</Link></nav>
         </header>
         {children}
       </body>

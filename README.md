@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000/blogs`. The current version stores blogs in memory, so changes reset when the server restarts. A PostgreSQL database will replace this in the next course chapter.
+Set `DATABASE_URL` in `.env.local` to a PostgreSQL connection string, run `npx drizzle-kit migrate`, then open `http://localhost:3000/blogs`.
 
 ## Current features
 
@@ -17,5 +17,7 @@ Open `http://localhost:3000/blogs`. The current version stores blogs in memory, 
 - Search titles with a shareable `?filter=` URL.
 - Create a blog using a Server Action.
 - View one blog and add a like using a Server Action.
+- Store blogs and users in PostgreSQL with Drizzle ORM.
+- Show each user and the blogs they have added.
 
 The project was built with AI assistance under my direction. I reviewed the course requirements and tested the app in development and production modes.

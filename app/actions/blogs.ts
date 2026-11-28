@@ -10,14 +10,14 @@ export async function createBlog(formData: FormData) {
   const url = String(formData.get('url') || '').trim()
   if (!title || !author || !url) return
 
-  addBlog(title, author, url)
+  await addBlog(title, author, url)
   revalidatePath('/blogs')
   redirect('/blogs')
 }
 
 export async function addLike(formData: FormData) {
   const id = String(formData.get('id') || '')
-  if (!likeBlog(id)) return
+  if (!(await likeBlog(id))) return
   revalidatePath(`/blogs/${id}`)
   revalidatePath('/blogs')
 }

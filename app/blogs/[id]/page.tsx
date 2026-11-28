@@ -6,7 +6,7 @@ type Props = { params: Promise<{ id: string }> }
 
 export default async function BlogPage({ params }: Props) {
   const { id } = await params
-  const blog = getBlogById(id)
+  const blog = await getBlogById(id)
   if (!blog) notFound()
 
   return (
