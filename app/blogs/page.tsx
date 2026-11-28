@@ -14,11 +14,11 @@ export default async function BlogsPage({ searchParams }: Props) {
       <h1>Blogs</h1>
       <form action="/blogs" method="get">
         <label htmlFor="filter">Search by title</label>
-        <input id="filter" name="filter" defaultValue={filter} />
-        <button type="submit">Search</button>
+        <input id="filter" name="filter" data-testid="filter-input" defaultValue={filter} />
+        <button type="submit" data-testid="search-button">Search</button>
       </form>
       <p><Link href="/blogs/new">Add a blog</Link></p>
-      <ul>
+      <ul data-testid="blogs-list">
         {blogs.map((blog) => (
           <li key={blog.id}>
             <Link href={`/blogs/${blog.id}`}>{blog.title}</Link> by {blog.author} ({blog.likes} likes)

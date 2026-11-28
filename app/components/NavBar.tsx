@@ -7,19 +7,20 @@ export default function NavBar() {
   const { data: session } = useSession()
   return (
     <nav>
-      <Link href="/">Home</Link>
-      <Link href="/blogs">Blogs</Link>
-      <Link href="/users">Users</Link>
+      <Link href="/">home</Link>
+      <Link href="/blogs">blogs</Link>
+      <Link href="/users">users</Link>
       {session ? (
         <>
-          <Link href="/blogs/new">Add a blog</Link>
+          <Link href="/me">me</Link>
+          <Link href="/blogs/new">add a blog</Link>
           <span>{session.user?.name}</span>
-          <button type="button" onClick={() => signOut({ callbackUrl: '/' })}>Log out</button>
+          <button type="button" onClick={() => signOut({ callbackUrl: '/' })}>Logout</button>
         </>
       ) : (
         <>
-          <Link href="/login">Log in</Link>
-          <Link href="/register">Register</Link>
+          <Link href="/login">login</Link>
+          <Link href="/register">register</Link>
         </>
       )}
     </nav>

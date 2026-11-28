@@ -23,7 +23,7 @@ export default function NewBlogPage() {
         <label htmlFor="url">URL</label>
         <input id="url" name="url" type="url" defaultValue={state.values.url} required minLength={5} />
         {state.errors.url && <p role="alert">{state.errors.url}</p>}
-        <button type="submit" disabled={pending}>Create blog</button>
+        <button type="submit" data-testid="create-blog-button" disabled={pending}>Create</button>
       </form>
     </main>
   )

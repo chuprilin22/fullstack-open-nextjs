@@ -1,8 +1,25 @@
-body { margin: 0; color: #222; background: #fff; font-family: Arial, sans-serif; }
-header { padding: 1rem 2rem; border-bottom: 1px solid #ddd; }
-nav { display: flex; gap: 1.5rem; }
-main { max-width: 48rem; margin: 2rem auto; padding: 0 1rem; }
-form { display: grid; gap: .5rem; max-width: 24rem; margin: 1.5rem 0; }
-input, button { font: inherit; padding: .4rem; }
-button { width: fit-content; cursor: pointer; }
-li { margin: .5rem 0; }
+@import "tailwindcss";
+
+body { margin: 0; color: #17212b; background: #f5f7fa; font-family: Arial, sans-serif; }
+header { padding: 1rem 2rem; border-bottom: 1px solid #d5dde6; background: #fff; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; max-width: 58rem; margin: auto; }
+nav a { color: #17608b; font-weight: 600; text-decoration: none; }
+nav a:hover, main a:hover { text-decoration: underline; }
+main { max-width: 48rem; margin: 2rem auto; padding: 1.5rem; background: #fff; border: 1px solid #e0e5ea; border-radius: .75rem; }
+h1 { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; }
+h2 { font-size: 1.4rem; font-weight: 650; margin: 1.5rem 0 .6rem; }
+h3 { font-size: 1.1rem; font-weight: 650; margin: 1rem 0 .5rem; }
+form { display: grid; gap: .5rem; max-width: 28rem; margin: 1.5rem 0; }
+.inline-form { display: inline-block; margin: 0 0 0 .75rem; }
+input { font: inherit; padding: .55rem .7rem; border: 1px solid #a9b7c5; border-radius: .35rem; }
+button { width: fit-content; cursor: pointer; font: inherit; padding: .5rem .9rem; background: #17608b; border: 0; border-radius: .35rem; color: #fff; }
+button:hover { background: #124c70; }
+button:disabled { opacity: .6; cursor: wait; }
+li { margin: .55rem 0; }
+main a { color: #17608b; }
+[role="alert"] { color: #a42121; }
+.notification { max-width: 48rem; margin: 1rem auto 0; padding: .8rem 1rem; border: 1px solid #7ac29c; border-radius: .5rem; background: #e5f6eb; color: #145736; }
+.markdown h1 { font-size: 2.4rem; margin-bottom: 1.2rem; }
+.markdown h2 { font-size: 1.6rem; margin-top: 1.5rem; }
+.markdown p { margin: 1rem 0; }
+.markdown ul { padding-left: 1.5rem; list-style: disc; }

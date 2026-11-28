@@ -2,6 +2,7 @@
 
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
+import { cookies } from 'next/headers'
 import { addBlog, likeBlog } from '../services/blogs'
 import { auth } from '@/auth'
 
@@ -22,6 +23,7 @@ export async function createBlog(_previous: BlogFormState, formData: FormData): 
   if (Object.keys(errors).length) return { errors, values: { title, author, url } }
 
   await addBlog(title, author, url)
+  ;(await cookies()).set('flash', 'Blog created successfully', { path: '/', maxAge: 30, sameSite: 'lax' })
   revalidatePath('/blogs')
   redirect('/blogs')
 }
